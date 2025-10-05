@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyage AI | Your Personal Travel Planner</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    <main class="container">
+        <header class="main-header">
+            <h1 class="title">Voyage AI ✈️</h1>
+            <p class="subtitle">Enter your dream destination and let AI build your perfect plan.</p>
+        </header>
+
+        <div id="error-message" class="error-message hidden"></div>
+        
+        <form id="planner-form" class="planner-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="destination"><span class="material-symbols-outlined">explore</span> Destination</label>
+                    <input type="text" id="destination" placeholder="e.g., Kyoto, Japan" required>
+                </div>
+                <div class="form-group">
+                    <label for="duration"><span class="material-symbols-outlined">calendar_month</span> Duration (days)</label>
+                    <input type="number" id="duration" placeholder="e.g., 7" min="1" required>
+                </div>
+            </div>
+            <div class="form-row">
+                 <div class="form-group">
+                    <label for="budget"><span class="material-symbols-outlined">payments</span> Budget</label>
+                    <select id="budget">
+                        <option value="Budget-Friendly">Budget-Friendly</option>
+                        <option value="Moderate" selected>Moderate</option>
+                        <option value="Luxury">Luxury</option>
+                    </select>
+                </div>
+                 <div class="form-group">
+                    <label for="interests"><span class="material-symbols-outlined">palette</span> Interests</label>
+                    <input type="text" id="interests" placeholder="e.g., temples, local cuisine, hiking" required>
+                </div>
+            </div>
+            <button type="submit" id="generate-btn">
+                <span class="material-symbols-outlined">auto_awesome</span>
+                Generate Itinerary
+            </button>
+        </form>
+
+        <section id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Crafting your journey...</p>
+        </section>
+
+        <section id="itinerary-output" class="hidden"></section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
